@@ -1,11 +1,17 @@
 node_modules
 dist
 npm-debug.log
+*.log
 .git
 .gitignore
 .env
+.env.*
+!.env.example
 Dockerfile
 .dockerignore
 test
 coverage
 README.md
+# Consola de la demo y archivos locales (no forman parte de la API)
+frontend
+.claude

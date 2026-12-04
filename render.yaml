@@ -1,23 +1,22 @@
-# Blueprint de Render para la API de BlueHorizon Resort.
-# En Render: New + > Blueprint > selecciona este repositorio.
+# Blueprint de Render para la API de BlueHorizon Resort (servicio Docker).
+# En Render: New + > Blueprint > selecciona este repositorio. Si prefieres crear
+# el servicio a mano (New + > Web Service > Docker), este archivo no se usa y
+# las variables se cargan en Environment.
 # Las variables con `sync: false` se piden al crear el servicio (son secretos
 # o dependen de tu base de datos y de tu frontend).
 services:
   - type: web
     name: bluehorizon-api
-    runtime: node
+    # Se construye con el Dockerfile del repositorio (Node 24).
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     plan: free
     region: oregon
     branch: main
-    # --include=dev: la compilación necesita @nestjs/cli y TypeScript, que son
-    # dependencias de desarrollo y npm las omite si NODE_ENV=production.
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: npm run start:prod
     healthCheckPath: /
     autoDeploy: true
     envVars:
-      - key: NODE_VERSION
-        value: 24
       - key: NODE_ENV
         value: production
       - key: TZ
